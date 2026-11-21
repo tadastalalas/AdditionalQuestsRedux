@@ -86,7 +86,7 @@ public partial class FundTheWallsIssueBehavior
             if (gold <= 0)
                 return;
             PayIntoReserve(solver, town, gold);
-            ChangeRelationAction.ApplyRelationChangeBetweenHeroes(solver, IssueOwner, GetRelationReward(gold), false);
+            QuestHelpers.ApplyRelationChange(solver, IssueOwner, GetRelationReward(gold));
             solver.Clan?.AddRenown(GetRenownReward(gold), false);
             ApplyInfluenceReward(solver, _settlement, gold);
             AqLog.Debug($"[AQ] Fund the Walls: {solver.Name} paid {gold} into the construction reserve of {_settlement.Name} (now {town.BoostBuildingProcess}).");

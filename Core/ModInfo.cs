@@ -5,8 +5,10 @@ namespace AdditionalQuestsRedux.Core;
 
 internal static class ModInfo
 {
-    // Must equal <ModuleId> in the csproj. Also the Harmony id.
+    // Must equal <ModuleId> in the csproj.
     internal const string ModuleId = "AdditionalQuestsRedux";
+    // Never equal to ModuleId: Bannerlord.ModuleLoader patches under the ModuleId, and UnpatchAll(HarmonyId) must not remove those patches.
+    internal const string HarmonyId = ModuleId + ".Harmony";
     internal const string ConfigurationFileName = "ModConfiguration.xml";
     internal const string LogFolderName = "logs";
 

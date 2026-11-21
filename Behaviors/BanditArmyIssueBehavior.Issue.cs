@@ -79,7 +79,7 @@ public partial class BanditArmyIssueBehavior
                 return;
             ApplySuccessWorldEffects(IssueOwner);
             QuestHelpers.ApplyOtherNotablesRelation(IssueOwner, solver, QuestBalance.BanditArmyOtherNotablesRelation);
-            ChangeRelationAction.ApplyRelationChangeBetweenHeroes(solver, IssueOwner, QuestBalance.BanditArmySuccessRelation, false);
+            QuestHelpers.ApplyRelationChange(solver, IssueOwner, QuestBalance.BanditArmySuccessRelation);
             GiveGoldAction.ApplyBetweenCharacters(null, solver, RewardGold, true);
             solver.Clan?.AddRenown(QuestBalance.BanditArmySuccessRenown, false);
         }

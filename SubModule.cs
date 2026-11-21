@@ -11,7 +11,7 @@ namespace AdditionalQuestsRedux;
 
 public class SubModule : MBSubModuleBase
 {
-    private readonly Harmony _harmony = new(ModInfo.ModuleId);
+    private readonly Harmony _harmony = new(ModInfo.HarmonyId);
 
     // All module assemblies are loaded by now, so optional-mod types can be found. TryApply runs once.
     protected override void OnBeforeInitialModuleScreenSetAsRoot()

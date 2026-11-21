@@ -69,7 +69,7 @@ public partial class StarvingTownIssueBehavior
                 return;
             ApplySuccessWorldEffects(IssueOwner);
             QuestHelpers.ApplyOtherNotablesRelation(IssueOwner, solver, QuestBalance.StarvingTownOtherNotablesRelation);
-            ChangeRelationAction.ApplyRelationChangeBetweenHeroes(solver, IssueOwner, QuestBalance.StarvingTownSuccessRelation, false);
+            QuestHelpers.ApplyRelationChange(solver, IssueOwner, QuestBalance.StarvingTownSuccessRelation);
             solver.Clan?.AddRenown(QuestBalance.StarvingTownSuccessRenown, false);
         }
 

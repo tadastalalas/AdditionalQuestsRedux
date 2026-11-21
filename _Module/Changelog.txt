@@ -1,4 +1,7 @@
-﻿AQ v1.5.7.0 :
+﻿AQ v1.5.7.1 :
+- Fixed a crash when an AI lord completed a quest for someone whose clan had no leader.
+
+AQ v1.5.7.0 :
 - Added support for game version 1.5.7. Game versions 1.4.8 and 1.4.7 are still supported.
 - Mod Configuration Menu (MCM) is no longer required.
 	Without MCM, change the settings in Modules\AdditionalQuestsRedux\ModConfiguration.xml.

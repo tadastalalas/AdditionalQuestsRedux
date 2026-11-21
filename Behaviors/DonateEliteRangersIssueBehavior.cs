@@ -163,7 +163,7 @@ public partial class DonateEliteRangersIssueBehavior : CampaignBehaviorBase
     {
         GiveGoldAction.ApplyBetweenCharacters(issueGiver, solver, rewardGold);
         if (applyRelation)
-            ChangeRelationAction.ApplyRelationChangeBetweenHeroes(solver, issueGiver, QuestBalance.RangersRelation, false);
+            QuestHelpers.ApplyRelationChange(solver, issueGiver, QuestBalance.RangersRelation);
         solver.Clan?.AddRenown(QuestBalance.RangersRenown, false);
 
         // Vanilla GarrisonTroopsCampaignBehavior.ApplyKingdomInfluenceBonusForLeavingTroopToGarrison: not for the owner clan.

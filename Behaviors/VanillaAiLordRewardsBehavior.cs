@@ -43,7 +43,7 @@ public class VanillaAiLordRewardsBehavior : CampaignBehaviorBase
         Hero? owner = issue.IssueOwner;
         if (owner != null && owner != issueSolver)
         {
-            ChangeRelationAction.ApplyRelationChangeBetweenHeroes(issueSolver, owner, QuestBalance.VanillaAiLordRelation, false);
+            QuestHelpers.ApplyRelationChange(issueSolver, owner, QuestBalance.VanillaAiLordRelation);
             if (owner.IsNotable)
                 owner.AddPower(QuestBalance.VanillaAiLordIssueOwnerPower);
         }

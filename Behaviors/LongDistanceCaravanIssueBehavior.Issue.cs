@@ -85,7 +85,7 @@ public partial class LongDistanceCaravanIssueBehavior
             PayProfitShare(IssueOwner, solver, profit);
             ApplySuccessWorldEffects(IssueOwner);
             QuestHelpers.ApplyOtherNotablesRelation(IssueOwner, solver, QuestBalance.LongCaravanOtherNotablesRelation);
-            ChangeRelationAction.ApplyRelationChangeBetweenHeroes(solver, IssueOwner, QuestBalance.LongCaravanSuccessRelation, false);
+            QuestHelpers.ApplyRelationChange(solver, IssueOwner, QuestBalance.LongCaravanSuccessRelation);
             solver.Clan?.AddRenown(QuestBalance.LongCaravanSuccessRenown, false);
         }
 

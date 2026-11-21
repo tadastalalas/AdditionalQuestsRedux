@@ -1,4 +1,5 @@
 using System;
+using AdditionalQuestsRedux.Diagnostics;
 using Helpers;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
@@ -55,8 +56,19 @@ internal static class QuestHelpers
             if (solver == null)
                 ChangeRelationAction.ApplyPlayerRelation(notable, relation, false, false);
             else
-                ChangeRelationAction.ApplyRelationChangeBetweenHeroes(solver, notable, relation, false);
+                ApplyRelationChange(solver, notable, relation);
         }
+    }
+
+    // ChangeRelationAction works between clan leaders; a clan without a leader (dying or mod-made) crashes it.
+    internal static void ApplyRelationChange(Hero hero, Hero other, int relation)
+    {
+        if (hero.Clan is { Leader: null } || other.Clan is { Leader: null })
+        {
+            AqLog.Debug($"Relation change {hero.Name} -> {other.Name} skipped: clan without a leader.");
+            return;
+        }
+        ChangeRelationAction.ApplyRelationChangeBetweenHeroes(hero, other, relation, false);
     }
 
     // Alternative-solution skill check (used by Governors Handle Issues): the hero's better skill of the two.

@@ -70,7 +70,7 @@ public partial class MilitiaSpearsIssueBehavior
             if (IssueOwner == null)
                 return;
             ApplySuccessWorldEffects(IssueOwner);
-            ChangeRelationAction.ApplyRelationChangeBetweenHeroes(solver, IssueOwner, QuestBalance.MilitiaSpearsSuccessRelation, false);
+            QuestHelpers.ApplyRelationChange(solver, IssueOwner, QuestBalance.MilitiaSpearsSuccessRelation);
             GiveGoldAction.ApplyBetweenCharacters(null, solver, RewardGold, true);
         }
 
