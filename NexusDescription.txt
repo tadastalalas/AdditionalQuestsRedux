@@ -1,6 +1,6 @@
 [center][size=4][color=#93c47d]Six new quests[/color] for villages, towns and castles, with [color=#93c47d]real rewards[/color] and [color=#93c47d]real effects[/color] on the world.[/size]
 [size=4]AI lords who solve quests [color=#93c47d]get paid like the player[/color], for the game's own quests too.[/size]
-[i][color=#93c47d]Continuation of the original [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3066]Additional Quests[/url][color=#93c47d] by [/color][color=#ffff00]chickenboy10[/color][color=#93c47d].[/color][/i]
+[i][color=#93c47d]Continuation of the original [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3066]Additional Quests[/url][color=#93c47d] by [/color][url=https://www.nexusmods.com/profile/chickenboy10]chickenboy10[/url][color=#93c47d].[/color][/i]
 
 [color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color]
 
@@ -156,7 +156,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#ffd966]   additional_quests.uninstall[/color] - cancels all quests from this mod before removing it.
 
 [color=#a4c2f4]General Credits:[/color]
-   Thanks to [color=#ffff00]chickenboy10[/color], the author of the original [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3066]Additional Quests[/url].
+   Thanks to [url=https://www.nexusmods.com/profile/chickenboy10]chickenboy10[/url], the author of the original [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3066]Additional Quests[/url].
    Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
    Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
    Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
