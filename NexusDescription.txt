@@ -2,7 +2,9 @@
 [size=4]AI lords who solve quests [color=#93c47d]get paid like the player[/color], for the game's own quests too.[/size]
 [i][color=#93c47d]Continuation of the original [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3066]Additional Quests[/url][color=#93c47d] by [/color][color=#ffff00]chickenboy10[/color][color=#93c47d].[/color][/i]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color][/center]
+[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color]
+
+[img]https://i.ibb.co/sdgS0XYK/Nexus-Description-Logo.png[/img][/center]
 
 [color=#ffff00][size=4]Why this mod exists[/size][/color]
    In the unmodded game, many problems of a village, town or castle never become a quest, and lords solve quests for nothing.
