@@ -113,11 +113,7 @@ public partial class BanditArmyIssueBehavior
         {
             StartQuest();
             AddLog(PlayerAcceptedQuestLogText);
-            // 1.4.7, 1.4.8 only. 1.5.7 removed Hideout.IsSpotted: Settlement.IsVisible below is the spotted flag (vanilla NearbyBanditBaseIssue sets only that).
-#if LOWER_THAN_1_5
-            // 1.4.7, 1.4.8 only: 1.5.7 has no Hideout.IsSpotted; IsVisible below is the spotted flag there.
-            _banditSettlement.Hideout.IsSpotted = true;
-#endif
+            // The spotted flag of a hideout (vanilla NearbyBanditBaseIssue sets the same).
             _banditSettlement.IsVisible = true;
             CreateBanditArmyParty();
             QuestHelper.AddMapArrowFromPointToTarget(Texts.BanditArmyDirection, QuestGiver.CurrentSettlement.Position, _banditSettlement.Position,

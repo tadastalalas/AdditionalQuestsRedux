@@ -7,7 +7,7 @@ internal static class ModInfo
 {
     // Must equal <ModuleId> in the csproj.
     internal const string ModuleId = "AdditionalQuestsRedux";
-    // Never equal to ModuleId: Bannerlord.ModuleLoader patches under the ModuleId, and UnpatchAll(HarmonyId) must not remove those patches.
+    // Never equal to ModuleId, so that no other patches share this id.
     internal const string HarmonyId = ModuleId + ".Harmony";
     internal const string ConfigurationFileName = "ModConfiguration.xml";
     internal const string LogFolderName = "logs";

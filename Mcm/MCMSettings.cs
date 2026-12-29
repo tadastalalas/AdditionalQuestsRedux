@@ -1,11 +1,12 @@
 using AdditionalQuestsRedux.Core;
+using AdditionalQuestsRedux.Data;
 using MCM.Abstractions.Attributes;
 using MCM.Abstractions.Attributes.v2;
 using MCM.Abstractions.Base.Global;
 
-namespace AdditionalQuestsRedux.Data;
+namespace AdditionalQuestsRedux.Mcm;
 
-// Used only when MCM is loaded. The only file that may use MCM types.
+// Compiled into AdditionalQuestsRedux.MCM.dll (Mcm.targets), which is loaded only when MCM is active. MCM types belong only in this folder.
 internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
 {
     // Released format: changing it resets every player's saved settings.

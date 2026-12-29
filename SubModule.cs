@@ -13,6 +13,12 @@ public class SubModule : MBSubModuleBase
 {
     private readonly Harmony _harmony = new(ModInfo.HarmonyId);
 
+    protected override void OnSubModuleLoad()
+    {
+        base.OnSubModuleLoad();
+        McmBridge.Load();
+    }
+
     // All module assemblies are loaded by now, so optional-mod types can be found. TryApply runs once.
     protected override void OnBeforeInitialModuleScreenSetAsRoot()
     {

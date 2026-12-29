@@ -1,7 +1,5 @@
 using System;
 using System.IO;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -14,47 +12,45 @@ namespace AdditionalQuestsRedux.Core;
 // The only place mod code reads settings from. MCM loaded -> MCM. MCM not loaded -> ModConfiguration.xml.
 internal static class ModSettings
 {
-    private const string McmAssemblyName = "MCMv5";
-
     private static ModConfiguration _xml = new();
     private static XmlSerializer? _serializer;
-    private static bool _useMcm;
+    private static McmBridge? _mcm;
 
-    internal static bool AiLordRewardsEnabled => _useMcm ? McmAiLordRewardsEnabled() : _xml.Quests.AiLordRewardsEnabled;
+    internal static bool AiLordRewardsEnabled => _mcm != null ? _mcm.AiLordRewardsEnabled() : _xml.Quests.AiLordRewardsEnabled;
 
-    internal static bool VanillaAiLordRewardsEnabled => _useMcm ? McmVanillaAiLordRewardsEnabled() : _xml.Quests.VanillaAiLordRewardsEnabled;
+    internal static bool VanillaAiLordRewardsEnabled => _mcm != null ? _mcm.VanillaAiLordRewardsEnabled() : _xml.Quests.VanillaAiLordRewardsEnabled;
 
-    internal static bool BanditArmyEnabled => _useMcm ? McmBanditArmyEnabled() : _xml.BanditArmy.Enabled;
+    internal static bool BanditArmyEnabled => _mcm != null ? _mcm.BanditArmyEnabled() : _xml.BanditArmy.Enabled;
 
-    internal static bool BanditArmyMinTroopReqDisabled => _useMcm ? McmBanditArmyMinTroopReqDisabled() : _xml.BanditArmy.MinTroopReqDisabled;
+    internal static bool BanditArmyMinTroopReqDisabled => _mcm != null ? _mcm.BanditArmyMinTroopReqDisabled() : _xml.BanditArmy.MinTroopReqDisabled;
 
-    internal static float BanditArmySizeMultiplier => _useMcm ? McmBanditArmySizeMultiplier() : _xml.BanditArmy.SizeMultiplier;
+    internal static float BanditArmySizeMultiplier => _mcm != null ? _mcm.BanditArmySizeMultiplier() : _xml.BanditArmy.SizeMultiplier;
 
-    internal static bool MilitiaSpearsEnabled => _useMcm ? McmMilitiaSpearsEnabled() : _xml.MilitiaSpears.Enabled;
+    internal static bool MilitiaSpearsEnabled => _mcm != null ? _mcm.MilitiaSpearsEnabled() : _xml.MilitiaSpears.Enabled;
 
-    internal static bool StarvingTownEnabled => _useMcm ? McmStarvingTownEnabled() : _xml.StarvingTown.Enabled;
+    internal static bool StarvingTownEnabled => _mcm != null ? _mcm.StarvingTownEnabled() : _xml.StarvingTown.Enabled;
 
-    internal static bool LongDistanceCaravanEnabled => _useMcm ? McmLongDistanceCaravanEnabled() : _xml.LongDistanceCaravan.Enabled;
+    internal static bool LongDistanceCaravanEnabled => _mcm != null ? _mcm.LongDistanceCaravanEnabled() : _xml.LongDistanceCaravan.Enabled;
 
-    internal static bool FundTheWallsEnabled => _useMcm ? McmFundTheWallsEnabled() : _xml.FundTheWalls.Enabled;
+    internal static bool FundTheWallsEnabled => _mcm != null ? _mcm.FundTheWallsEnabled() : _xml.FundTheWalls.Enabled;
 
-    internal static bool DonateEliteRangersEnabled => _useMcm ? McmDonateEliteRangersEnabled() : _xml.DonateEliteRangers.Enabled;
+    internal static bool DonateEliteRangersEnabled => _mcm != null ? _mcm.DonateEliteRangersEnabled() : _xml.DonateEliteRangers.Enabled;
 
-    internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
+    internal static bool LoggingEnabled => _mcm != null ? _mcm.LoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
 
     // Called on every campaign start.
     internal static void Reload()
     {
-        _useMcm = false;
+        _mcm = null;
         _xml = new ModConfiguration();
 
-        if (IsMcmLoaded())
+        if (McmBridge.Current is { } mcm)
         {
-            if (McmHasSettings())
+            if (mcm.HasSettings())
             {
-                _useMcm = true;
+                _mcm = mcm;
                 return;
             }
 
@@ -63,55 +59,6 @@ internal static class ModSettings
 
         _xml = LoadFromFile();
     }
-
-    private static bool IsMcmLoaded()
-    {
-        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-        for (int i = 0; i < assemblies.Length; i++)
-        {
-            if (assemblies[i].GetName().Name == McmAssemblyName) return true;
-        }
-
-        return false;
-    }
-
-    // Every method that touches MCMSettings must be NoInlining and may only be called when MCM is loaded.
-    // Otherwise the game tries to load MCM's classes and crashes when MCM is not installed.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHasSettings() => MCMSettings.Instance != null;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAiLordRewardsEnabled() => MCMSettings.Instance?.AiLordRewardsEnabled ?? ModConfiguration.AiLordRewardsEnabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmVanillaAiLordRewardsEnabled() => MCMSettings.Instance?.VanillaAiLordRewardsEnabled ?? ModConfiguration.VanillaAiLordRewardsEnabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmBanditArmyEnabled() => MCMSettings.Instance?.BanditArmyEnabled ?? ModConfiguration.BanditArmyEnabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmBanditArmyMinTroopReqDisabled() => MCMSettings.Instance?.BanditArmyMinTroopReqDisabled ?? ModConfiguration.BanditArmyMinTroopReqDisabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmBanditArmySizeMultiplier() => MCMSettings.Instance?.BanditArmySizeMultiplier ?? ModConfiguration.BanditArmySizeMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmMilitiaSpearsEnabled() => MCMSettings.Instance?.MilitiaSpearsEnabled ?? ModConfiguration.MilitiaSpearsEnabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmStarvingTownEnabled() => MCMSettings.Instance?.StarvingTownEnabled ?? ModConfiguration.StarvingTownEnabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLongDistanceCaravanEnabled() => MCMSettings.Instance?.LongDistanceCaravanEnabled ?? ModConfiguration.LongDistanceCaravanEnabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmFundTheWallsEnabled() => MCMSettings.Instance?.FundTheWallsEnabled ?? ModConfiguration.FundTheWallsEnabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDonateEliteRangersEnabled() => MCMSettings.Instance?.DonateEliteRangersEnabled ?? ModConfiguration.DonateEliteRangersEnabledDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;
 
     private static ModConfiguration LoadFromFile()
     {
