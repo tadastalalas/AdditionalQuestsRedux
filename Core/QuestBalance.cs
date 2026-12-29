@@ -30,7 +30,7 @@ internal static class QuestBalance
     internal const int BanditArmyFailRelation = -10;
     internal const int BanditArmyGhiNeededMen = 40; // Governors Handle Issues only: garrison troops required
     internal const int BanditArmyGhiSkill = 100; // GHI only: Tactics or Leadership
-    internal const int BanditArmyGhiSkillXp = 500; // GHI only: governor skill XP on success
+    internal const int BanditArmyGhiSkillXp = 500; // GHI only: governor skill XP on success, GHI multiplies it by troops / 10
 
     // Militia Spears
     internal const float MilitiaSpearsMaxVillageMilitia = 20f;
@@ -49,7 +49,7 @@ internal static class QuestBalance
     internal const int MilitiaSpearsFailRelation = -5;
     internal const int MilitiaSpearsGhiNeededMen = 5; // Governors Handle Issues only: garrison troops required
     internal const int MilitiaSpearsGhiSkill = 60; // GHI only: Trade or Smithing
-    internal const int MilitiaSpearsGhiSkillXp = 800; // GHI only: governor skill XP on success
+    internal const int MilitiaSpearsGhiSkillXp = 800; // GHI only: governor skill XP on success, GHI multiplies it by troops / 10
 
     // Starving Town
     internal const float StarvingTownQuestDurationDays = 14f;
@@ -66,7 +66,7 @@ internal static class QuestBalance
     internal const int StarvingTownFailRelation = -10;
     internal const int StarvingTownGhiNeededMen = 8; // Governors Handle Issues only: garrison troops required
     internal const int StarvingTownGhiSkill = 60; // GHI only: Trade or Steward
-    internal const int StarvingTownGhiSkillXp = 800; // GHI only: governor skill XP on success
+    internal const int StarvingTownGhiSkillXp = 800; // GHI only: governor skill XP on success, GHI multiplies it by troops / 10
 
     // Long Distance Caravan (distances in "towns" are multiples of the average distance between two closest towns)
     internal const int LongCaravanMinClanTier = 4;
@@ -131,7 +131,7 @@ internal static class QuestBalance
     internal const float LongCaravanTimeoutProsperity = -20f;
     internal const int LongCaravanGhiNeededMen = 20; // Governors Handle Issues only: garrison troops required
     internal const int LongCaravanGhiSkill = 100; // GHI only: Trade or Tactics
-    internal const int LongCaravanGhiSkillXp = 800; // GHI only: governor skill XP on success
+    internal const int LongCaravanGhiSkillXp = 800; // GHI only: governor skill XP on success, GHI multiplies it by troops / 10
     internal const int LongCaravanStopNoticeExtraMs = 100; // extra on-screen time of the "We are traveling to ..." notice; vanilla escort: 100
 
     // Fund the Walls (the gold goes into vanilla Town.BoostBuildingProcess, the construction reserve)

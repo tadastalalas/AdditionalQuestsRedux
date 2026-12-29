@@ -71,6 +71,11 @@ internal static class QuestHelpers
         ChangeRelationAction.ApplyRelationChangeBetweenHeroes(hero, other, relation, false);
     }
 
+    // Governors Handle Issues only: relation with the quest giver after a governor solved or failed the quest.
+    // GHI patches ApplyPlayerRelation: it scales the value by its own setting and gives it to the governor when it solves for an AI town.
+    internal static void ApplyGovernorRelation(Hero issueOwner, int relation) =>
+        ChangeRelationAction.ApplyPlayerRelation(issueOwner, relation, true, false);
+
     // Alternative-solution skill check (used by Governors Handle Issues): the hero's better skill of the two.
     internal static (SkillObject, int) GetBetterSkill(Hero hero, SkillObject first, SkillObject second, int requiredValue) =>
         (hero.GetSkillValue(first) >= hero.GetSkillValue(second) ? first : second, requiredValue);

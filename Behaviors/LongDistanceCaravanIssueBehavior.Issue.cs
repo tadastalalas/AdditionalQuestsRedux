@@ -40,7 +40,7 @@ public partial class LongDistanceCaravanIssueBehavior
         public override TextObject IssueAsRumorInSettlement => Texts.LongDistanceCaravanRumor(IssueOwner.CharacterObject, _destination.Name);
 
         // Only Governors Handle Issues sees an alternative solution; players never get a "send companion" option.
-        public override bool IsThereAlternativeSolution => GhiCompat.IsHandling(this);
+        public override bool IsThereAlternativeSolution => GhiCompat.IsGhiHandlingIssues;
 
         public override bool IsThereLordSolution => false;
 
@@ -52,7 +52,7 @@ public partial class LongDistanceCaravanIssueBehavior
         public override (SkillObject, int) GetAlternativeSolutionSkill(Hero hero) =>
             QuestHelpers.GetBetterSkill(hero, DefaultSkills.Trade, DefaultSkills.Tactics, QuestBalance.LongCaravanGhiSkill);
 
-        // Governors Handle Issues applies RelationshipChangeWithIssueOwner itself; RewardGold is 0, the profit share is paid here.
+        // Governors Handle Issues reads RelationshipChangeWithIssueOwner before this call, so the relation is applied here; RewardGold is 0, the profit share is paid here.
         // GHI pays its own gold to the player for player-clan governors and to the governor when it solves for AI towns; the share follows the same rule.
         protected override void AlternativeSolutionEndWithSuccessConsequence()
         {
@@ -64,7 +64,7 @@ public partial class LongDistanceCaravanIssueBehavior
             PayProfitShare(IssueOwner, recipient, profit);
             ApplySuccessWorldEffects(IssueOwner);
             QuestHelpers.ApplyOtherNotablesRelation(IssueOwner, null, QuestBalance.LongCaravanOtherNotablesRelation);
-            RelationshipChangeWithIssueOwner = QuestBalance.LongCaravanSuccessRelation;
+            QuestHelpers.ApplyGovernorRelation(IssueOwner, QuestBalance.LongCaravanSuccessRelation);
         }
 
         protected override void AlternativeSolutionEndWithFailureConsequence()
@@ -72,7 +72,7 @@ public partial class LongDistanceCaravanIssueBehavior
             if (IssueOwner == null)
                 return;
             ApplyFailWorldEffects(IssueOwner, QuestBalance.LongCaravanFailPower, QuestBalance.LongCaravanFailProsperity);
-            RelationshipChangeWithIssueOwner = QuestBalance.LongCaravanFailRelation;
+            QuestHelpers.ApplyGovernorRelation(IssueOwner, QuestBalance.LongCaravanFailRelation);
         }
 
         // Same rewards the player gets from the quest, given to the AI lord who resolved the issue.

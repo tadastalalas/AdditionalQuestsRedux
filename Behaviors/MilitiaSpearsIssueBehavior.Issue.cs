@@ -32,7 +32,7 @@ public partial class MilitiaSpearsIssueBehavior
         public override TextObject IssueAsRumorInSettlement => Texts.MilitiaSpearsRumor(IssueOwner.CharacterObject);
 
         // Only Governors Handle Issues sees an alternative solution; players never get a "send companion" option.
-        public override bool IsThereAlternativeSolution => GhiCompat.IsHandling(this);
+        public override bool IsThereAlternativeSolution => GhiCompat.IsGhiHandlingIssues;
 
         public override bool IsThereLordSolution => false;
 
@@ -47,13 +47,13 @@ public partial class MilitiaSpearsIssueBehavior
         public override (SkillObject, int) GetAlternativeSolutionSkill(Hero hero) =>
             QuestHelpers.GetBetterSkill(hero, DefaultSkills.Trade, DefaultSkills.Crafting, QuestBalance.MilitiaSpearsGhiSkill);
 
-        // Governors Handle Issues pays RewardGold and applies RelationshipChangeWithIssueOwner itself.
+        // Governors Handle Issues pays RewardGold itself. It reads RelationshipChangeWithIssueOwner before this call, so the relation is applied here.
         protected override void AlternativeSolutionEndWithSuccessConsequence()
         {
             if (IssueOwner == null)
                 return;
             ApplySuccessWorldEffects(IssueOwner);
-            RelationshipChangeWithIssueOwner = QuestBalance.MilitiaSpearsSuccessRelation;
+            QuestHelpers.ApplyGovernorRelation(IssueOwner, QuestBalance.MilitiaSpearsSuccessRelation);
         }
 
         protected override void AlternativeSolutionEndWithFailureConsequence()
@@ -61,7 +61,7 @@ public partial class MilitiaSpearsIssueBehavior
             if (IssueOwner == null)
                 return;
             ApplyFailWorldEffects(IssueOwner);
-            RelationshipChangeWithIssueOwner = QuestBalance.MilitiaSpearsFailRelation;
+            QuestHelpers.ApplyGovernorRelation(IssueOwner, QuestBalance.MilitiaSpearsFailRelation);
         }
 
         // Same rewards the player gets from the quest (traits stay player-only), given to the AI lord who resolved the issue.

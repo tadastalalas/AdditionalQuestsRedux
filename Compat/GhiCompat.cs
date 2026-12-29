@@ -8,20 +8,20 @@ using TaleWorlds.CampaignSystem.Issues;
 
 namespace AdditionalQuestsRedux.Compat;
 
-// AQ-FEATURE: Governors Handle Issues compat: GHI governors resolve our quests while they are enabled in the settings and get the quest rewards; players never get a companion option | gate: GHI installed + IsBanditArmyEnabled/IsMilitiaSpearsEnabled/IsStarvingTownEnabled/IsLongDistanceCaravanEnabled | Prefix+Finalizer+Postfix: mark the issue GHI is resolving; follow our quest switches
+// AQ-FEATURE: Governors Handle Issues compat: GHI governors resolve our quests while they are enabled in the settings and get the quest rewards; players never get a companion option | gate: GHI installed + IsBanditArmyEnabled/IsMilitiaSpearsEnabled/IsStarvingTownEnabled/IsLongDistanceCaravanEnabled | Prefix+Finalizer: mark the time GHI handles a settlement; Prefix: GHI leaves quests alone that are switched off
 internal static class GhiCompat
 {
-    // GHI names; re-verify against GHI in dnSpy after every GHI update.
-    private const string SettingsTypeName = "GovernorsHandleIssues.GHISettings";
-    private const string AutoResolveEnabledMethodName = "AutoResolveEnabledForQuestType";
-    private const string BehaviorTypeName = "GovernorsHandleIssues.GovernorsHandleIssuesCampaignBehavior";
-    private const string QuestResolutionMethodName = "DoQuestResolutionMode";
+    // GHI names; re-verify after every GHI update (Reference\Decompiled Mods\<game version>\GovernorsHandleIssues).
+    private const string SubModuleTypeName = "GovernorsHandleIssues.SubModule";
+    private const string BehaviorTypeName = "GovernorsHandleIssues.Behaviors.GovernorsHandleIssuesBehavior";
+    private const string HandleSettlementMethodName = "HandleSettlementIssues";
+    private const string ResolveIssueMethodName = "ResolveIssue";
+    private const string RemoveIssueMethodName = "RemoveIssue";
 
     private static bool _applied;
-    private static IssueBase? _resolvingIssue;
 
-    // True only while GHI's DoQuestResolutionMode runs for this exact issue.
-    internal static bool IsHandling(IssueBase issue) => _resolvingIssue == issue;
+    // True only while GHI goes through the notables of a settlement (its daily settlement tick). Our issues then report an alternative solution.
+    internal static bool IsGhiHandlingIssues { get; private set; }
 
     // Called from SubModule once all modules are loaded.
     internal static void TryApply(Harmony harmony)
@@ -30,42 +30,44 @@ internal static class GhiCompat
             return;
         _applied = true;
 
-        Type? settingsType = AccessTools.TypeByName(SettingsTypeName);
-        Type? behaviorType = AccessTools.TypeByName(BehaviorTypeName);
-        if (settingsType == null && behaviorType == null)
+        if (AccessTools.TypeByName(SubModuleTypeName) == null)
         {
             AqLog.Debug("Governors Handle Issues not found, compatibility patch not applied.");
             return;
         }
 
-        MethodInfo? autoResolveEnabled = settingsType == null ? null : AccessTools.Method(settingsType, AutoResolveEnabledMethodName, [typeof(IssueBase)]);
-        MethodInfo? questResolution = behaviorType == null ? null : AccessTools.Method(behaviorType, QuestResolutionMethodName);
-        if (autoResolveEnabled == null || questResolution == null)
+        Type? behaviorType = AccessTools.TypeByName(BehaviorTypeName);
+        MethodInfo? handleSettlement = behaviorType == null ? null : AccessTools.Method(behaviorType, HandleSettlementMethodName);
+        MethodInfo? resolveIssue = behaviorType == null ? null : AccessTools.Method(behaviorType, ResolveIssueMethodName);
+        MethodInfo? removeIssue = behaviorType == null ? null : AccessTools.Method(behaviorType, RemoveIssueMethodName);
+        if (handleSettlement == null || resolveIssue == null || removeIssue == null)
         {
-            AqLog.Warn($"Governors Handle Issues found, but {SettingsTypeName}.{AutoResolveEnabledMethodName} or {BehaviorTypeName}.{QuestResolutionMethodName} is missing; compatibility patch not applied.");
+            AqLog.Warn($"Governors Handle Issues found, but {BehaviorTypeName} or one of its methods {HandleSettlementMethodName}, {ResolveIssueMethodName}, {RemoveIssueMethodName} is missing; compatibility patch not applied.");
             return;
         }
 
-        harmony.Patch(questResolution,
-            prefix: new HarmonyMethod(typeof(GhiCompat), nameof(QuestResolutionPrefix)),
-            finalizer: new HarmonyMethod(typeof(GhiCompat), nameof(QuestResolutionFinalizer)));
-        harmony.Patch(autoResolveEnabled, postfix: new HarmonyMethod(typeof(GhiCompat), nameof(AutoResolveEnabledPostfix)));
+        // The two skipping prefixes first: without them GHI would also resolve quests that are switched off.
+        HarmonyMethod skipDisabled = new(typeof(GhiCompat), nameof(SkipDisabledQuestPrefix));
+        harmony.Patch(resolveIssue, prefix: skipDisabled);
+        harmony.Patch(removeIssue, prefix: skipDisabled);
+        harmony.Patch(handleSettlement,
+            prefix: new HarmonyMethod(typeof(GhiCompat), nameof(HandleSettlementPrefix)),
+            finalizer: new HarmonyMethod(typeof(GhiCompat), nameof(HandleSettlementFinalizer)));
         AqLog.Debug("Governors Handle Issues found, compatibility patch applied.");
     }
 
-    // Void prefix: never skips GHI, only records which issue it is resolving.
-    // __args instead of a named parameter, so a renamed GHI parameter cannot break patching.
-    private static void QuestResolutionPrefix(object[] __args) => _resolvingIssue = FindIssue(__args);
+    // Void prefix: never skips GHI.
+    private static void HandleSettlementPrefix() => IsGhiHandlingIssues = true;
 
     // Runs even if GHI throws, so the marker never leaks into the player's dialogs.
-    private static void QuestResolutionFinalizer() => _resolvingIssue = null;
+    private static void HandleSettlementFinalizer() => IsGhiHandlingIssues = false;
 
-    // GHI returns true for issue types it does not know; disabled quests are left alone.
-    private static void AutoResolveEnabledPostfix(object[] __args, ref bool __result)
+    // Skips GHI only for our quests that are switched off in the settings: they stay as they are.
+    // __args instead of a named parameter, so a renamed GHI parameter cannot break patching.
+    private static bool SkipDisabledQuestPrefix(object[] __args)
     {
         IssueBase? issue = FindIssue(__args);
-        if (issue != null && IsOurQuestDisabled(issue))
-            __result = false;
+        return issue == null || !IsOurQuestDisabled(issue);
     }
 
     private static IssueBase? FindIssue(object[]? args)

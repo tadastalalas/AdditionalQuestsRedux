@@ -38,7 +38,7 @@ public partial class BanditArmyIssueBehavior
         public override TextObject IssueAsRumorInSettlement => Texts.BanditArmyRumor;
 
         // Only Governors Handle Issues sees an alternative solution; players never get a "send companion" option.
-        public override bool IsThereAlternativeSolution => GhiCompat.IsHandling(this);
+        public override bool IsThereAlternativeSolution => GhiCompat.IsGhiHandlingIssues;
 
         public override bool IsThereLordSolution => false;
 
@@ -49,19 +49,20 @@ public partial class BanditArmyIssueBehavior
 
         protected override int CompanionSkillRewardXP => QuestBalance.BanditArmyGhiSkillXp;
 
-        public override AlternativeSolutionScaleFlag AlternativeSolutionScaleFlags => AlternativeSolutionScaleFlag.Casualties | AlternativeSolutionScaleFlag.FailureRisk;
+        // No FailureRisk: the failure chance GHI calculates from it is 90% for every governor skill.
+        public override AlternativeSolutionScaleFlag AlternativeSolutionScaleFlags => AlternativeSolutionScaleFlag.Casualties;
 
         public override (SkillObject, int) GetAlternativeSolutionSkill(Hero hero) =>
             QuestHelpers.GetBetterSkill(hero, DefaultSkills.Tactics, DefaultSkills.Leadership, QuestBalance.BanditArmyGhiSkill);
 
-        // Governors Handle Issues pays RewardGold and applies RelationshipChangeWithIssueOwner itself.
+        // Governors Handle Issues pays RewardGold itself. It reads RelationshipChangeWithIssueOwner before this call, so the relation is applied here.
         protected override void AlternativeSolutionEndWithSuccessConsequence()
         {
             if (IssueOwner == null)
                 return;
             ApplySuccessWorldEffects(IssueOwner);
             QuestHelpers.ApplyOtherNotablesRelation(IssueOwner, null, QuestBalance.BanditArmyOtherNotablesRelation);
-            RelationshipChangeWithIssueOwner = QuestBalance.BanditArmySuccessRelation;
+            QuestHelpers.ApplyGovernorRelation(IssueOwner, QuestBalance.BanditArmySuccessRelation);
         }
 
         protected override void AlternativeSolutionEndWithFailureConsequence()
@@ -69,7 +70,7 @@ public partial class BanditArmyIssueBehavior
             if (IssueOwner == null)
                 return;
             ApplyFailWorldEffects(IssueOwner);
-            RelationshipChangeWithIssueOwner = QuestBalance.BanditArmyFailRelation;
+            QuestHelpers.ApplyGovernorRelation(IssueOwner, QuestBalance.BanditArmyFailRelation);
         }
 
         // Same rewards the player gets from the quest, given to the AI lord who resolved the issue.

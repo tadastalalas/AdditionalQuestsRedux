@@ -31,7 +31,7 @@ public partial class StarvingTownIssueBehavior
         public override TextObject IssueAsRumorInSettlement => Texts.StarvingTownRumor(IssueOwner.CharacterObject);
 
         // Only Governors Handle Issues sees an alternative solution; players never get a "send companion" option.
-        public override bool IsThereAlternativeSolution => GhiCompat.IsHandling(this);
+        public override bool IsThereAlternativeSolution => GhiCompat.IsGhiHandlingIssues;
 
         public override bool IsThereLordSolution => false;
 
@@ -43,14 +43,14 @@ public partial class StarvingTownIssueBehavior
         public override (SkillObject, int) GetAlternativeSolutionSkill(Hero hero) =>
             QuestHelpers.GetBetterSkill(hero, DefaultSkills.Trade, DefaultSkills.Steward, QuestBalance.StarvingTownGhiSkill);
 
-        // Governors Handle Issues applies RelationshipChangeWithIssueOwner itself; RewardGold is 0 (the player is paid per food unit).
+        // Governors Handle Issues reads RelationshipChangeWithIssueOwner before this call, so the relation is applied here; RewardGold is 0 (the player is paid per food unit).
         protected override void AlternativeSolutionEndWithSuccessConsequence()
         {
             if (IssueOwner == null)
                 return;
             ApplySuccessWorldEffects(IssueOwner);
             QuestHelpers.ApplyOtherNotablesRelation(IssueOwner, null, QuestBalance.StarvingTownOtherNotablesRelation);
-            RelationshipChangeWithIssueOwner = QuestBalance.StarvingTownSuccessRelation;
+            QuestHelpers.ApplyGovernorRelation(IssueOwner, QuestBalance.StarvingTownSuccessRelation);
         }
 
         protected override void AlternativeSolutionEndWithFailureConsequence()
@@ -58,7 +58,7 @@ public partial class StarvingTownIssueBehavior
             if (IssueOwner == null)
                 return;
             ApplyFailWorldEffects(IssueOwner);
-            RelationshipChangeWithIssueOwner = QuestBalance.StarvingTownFailRelation;
+            QuestHelpers.ApplyGovernorRelation(IssueOwner, QuestBalance.StarvingTownFailRelation);
         }
 
         // Same rewards the player gets from the quest, given to the AI lord who resolved the issue.

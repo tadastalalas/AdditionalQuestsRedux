@@ -1,6 +1,8 @@
 ﻿AQ v1.5.7.2 :
 
 - This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files" on Nexus.
+- Changed: governors of Governors Handle Issues can no longer fail the Bandit Army quest. The garrison can still lose troops.
+- Fixed: with the current version of Governors Handle Issues, governors removed the quests of this mod without any reward. Now they solve them again.
 
 AQ v1.5.7.1 :
 

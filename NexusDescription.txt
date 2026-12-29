@@ -28,6 +28,8 @@
 
 [color=#ffff00][size=4]What's new in v1.5.7.2 (since v1.5.7.1)[/size][/color]
 [color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
+[color=#93c47d]   With the current version of Governors Handle Issues, governors solve the quests of this mod again. Before, they removed them without any reward.[/color]
+[color=#ffd966]   Governors can no longer fail the Bandit Army quest. The garrison can still lose troops.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every quest can be turned off separately, and all of them are [color=#6aa84f]on[/color] by default.
@@ -90,13 +92,15 @@
 [color=#93c47d]   The notable who gave the quest gains power.[/color]
 
 [color=#ffff00][size=4]With Governors Handle Issues (Updated)[/size][/color]
-   With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9590]Governors Handle Issues (Updated)[/url], governors can solve the four village and town quests with garrison troops and their skills, and they get the quest rewards.
+   With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9590]Governors Handle Issues (Updated)[/url], governors can solve the four village and town quests with troops of the garrison. The village or town gets the same benefits as when you do it.
+   In your own settlements, the gold and the relation go to you. How much of it you get is a setting of that mod.
 
-[color=#6fa8dc][size=3]What a governor needs[/size][/color]
-[color=#ffd966]   Bandit Army: 40 troops, Tactics or Leadership 100, +500 skill XP.[/color]
-[color=#93c47d]   Militia Spears: 5 troops, Trade or Smithing 60, +800 skill XP.[/color]
-[color=#ffd966]   Food Crisis: 8 troops, Trade or Steward 60, +800 skill XP.[/color]
-[color=#93c47d]   Long Distance Caravan: 20 troops, Trade or Tactics 100, +800 skill XP. The merchant makes the same trade and pays the governor the same share.[/color]
+[color=#6fa8dc][size=3]Troops and skills[/size][/color]
+[color=#ffd966]   Bandit Army: 40 troops, Tactics or Leadership 100, about +2000 skill XP. 3000 gold.[/color]
+[color=#93c47d]   Militia Spears: 5 troops, Trade or Smithing 60, about +400 skill XP. 500 gold + the market value of 20 spears.[/color]
+[color=#ffd966]   Food Crisis: 8 troops, Trade or Steward 60, about +640 skill XP. No gold, because you do not sell any food.[/color]
+[color=#93c47d]   Long Distance Caravan: 20 troops, Trade or Tactics 100, about +1600 skill XP. The merchant makes the same trade and pays half of the profit.[/color]
+   The skill is only required when the skill check of that mod is on.
    Fund the Walls and Donate Elite Rangers are lord quests and are not handled by governors.
    Governors skip quests that are turned off in this mod's settings. You still never get a "send a companion" option for these quests.
 
@@ -126,7 +130,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Can be added to an existing save [color=#93c47d]anytime[/color]. Saves from older versions of this mod keep working.
 [color=#e06666]   Adds data[/color] to save game files. To remove it safely: with cheats on, open the console (Alt + ~) and type [color=#ffd966]additional_quests.uninstall[/color], then save, exit and remove the mod.
    Saves from the old Additional Quests keep working. [color=#e06666]Delete[/color] the old [color=#ffd966]Modules[/color]\[color=#f1c232]AdditionalQuests[/color] folder before installing.
-   One small Harmony patch, only for Governors Handle Issues (Updated) and only when that mod is installed. Everything else uses campaign events. The load order of the two mods does not matter.
+   A few small Harmony patches, only for Governors Handle Issues (Updated) and only when that mod is installed. Everything else uses campaign events. The load order of the two mods does not matter.
 
 [color=#ffff00][size=4]Requirements[/size][/color]
 [color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
