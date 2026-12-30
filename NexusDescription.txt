@@ -2,7 +2,7 @@
 [size=4]AI lords who solve quests [color=#93c47d]get paid like the player[/color], for the game's own quests too.[/size]
 [i][color=#93c47d]Continuation of the original [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3066]Additional Quests[/url][color=#93c47d] by [/color][url=https://www.nexusmods.com/profile/chickenboy10]chickenboy10[/url][color=#93c47d].[/color][/i]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color]
+[color=#93c47d][size=3]Supported game versions: 1.5.8. And legacy 1.4.8.[/size][/color]
 
 [img]https://i.ibb.co/sdgS0XYK/Nexus-Description-Logo.png[/img][/center]
 
@@ -26,10 +26,10 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] It adds its own quests and does not change the game's quests. Only a mod that [color=#e06666]also rewards AI lords for quests[/color] overlaps with it: then a lord is paid twice, and you can turn the rewards off here. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.2 (since v1.5.7.1)[/size][/color]
-[color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
-[color=#93c47d]   With the current version of Governors Handle Issues, governors solve the quests of this mod again. Before, they removed them without any reward.[/color]
-[color=#ffd966]   Governors can no longer fail the Bandit Army quest. The garrison can still lose troops.[/color]
+[color=#ffff00][size=4]What's new in v1.5.8.0 (since v1.5.7.2)[/size][/color]
+[color=#ffd966]   Updated for game version 1.5.8 (War Sails 1.3.8).[/color]
+[color=#93c47d]   Harmony 2.4.3 or newer is now required.[/color]
+[color=#ffd966]   Improved the Traditional and Simplified Chinese translations: they now use the game's own words.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every quest can be turned off separately, and all of them are [color=#6aa84f]on[/color] by default.
@@ -124,7 +124,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#6fa8dc]   Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]AdditionalQuestsRedux[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]   1.5.7[/color]. For 1.4.8, use the last version for it under "Old files".
+[color=#93c47d]   1.5.8[/color]. For 1.4.8, use the last version for it under "Old files".
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
    Can be added to an existing save [color=#93c47d]anytime[/color]. Saves from older versions of this mod keep working.
