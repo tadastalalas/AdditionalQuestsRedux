@@ -11,7 +11,7 @@ It continues the original [Additional Quests](https://www.nexusmods.com/mountand
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/14472).
 
 ## Building
 
